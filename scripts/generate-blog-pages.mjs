@@ -358,7 +358,7 @@ if (posts.length === 0) {
   process.exit(1);
 }
 
-const template = fs.readFileSync(TEMPLATE, "utf8");
+const template = fs.readFileSync(TEMPLATE, "utf8").replace(/\r\n/g, "\n"); // always write LF, even when the template was checked out with CRLF
 fs.mkdirSync(OUT_DIR, { recursive: true });
 const keep = new Set();
 for (const blog of posts) {
