@@ -42,7 +42,19 @@
     return d ? d.toISOString() : undefined;
   };
 
-  const postLink = (slug) => `/blog-post.html?slug=${encodeURIComponent(slug)}`;
+  // Posts that already have a generated page under /blogs/ (scripts/generate-blog-pages.mjs) link there;
+  // a post published after the last run still opens through blog-post.html until the script runs again.
+  let staticSlugs = new Set();
+  const staticSlugsReady = fetch("/blogs/index.json", { cache: "no-cache" })
+    .then((res) => (res.ok ? res.json() : []))
+    .then((slugs) => {
+      staticSlugs = new Set(Array.isArray(slugs) ? slugs : []);
+    })
+    .catch(() => {});
+  const postLink = (slug) =>
+    staticSlugs.has(slug)
+      ? `/blogs/${encodeURIComponent(slug)}.html`
+      : `/blog-post.html?slug=${encodeURIComponent(slug)}`;
 
   // The API can return [], { data: [] } or { data: { data: [] } }
   const unwrap = (json) => {
@@ -155,6 +167,7 @@
   }
 
   async function fetchPosts() {
+    await staticSlugsReady;
     const res = await fetch(`${BASE_URL}/api/sites/${SITE_SLUG}/blogs?nopaginate=1`, {
       headers: { "X-Site-Api-Key": API_KEY, "X-Platform": "web", Accept: "application/json" },
     });
@@ -225,8 +238,12 @@
   }
 
   async function showPost() {
+    // Generated pages already contain the article.
+    if (postEl.dataset.prerendered) return;
     const slug = new URLSearchParams(location.search).get("slug");
     if (!slug) { location.replace("/blog.html"); return; }
+    await staticSlugsReady;
+    if (staticSlugs.has(slug)) { location.replace(postLink(slug)); return; }
     postEl.innerHTML = loading("Loading article...");
     try {
       const posts = await fetchPosts();
