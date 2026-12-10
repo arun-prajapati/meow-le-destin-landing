@@ -382,3 +382,5 @@ writeIfChanged(path.join(OUT_DIR, "index.json"), `${JSON.stringify([...keep].map
 updateSitemap(posts);
 console.log(`sitemap.xml updated with ${posts.length} post URL(s)`);
 injectPostList("blog.html", "blogList", renderPostList(posts, LIST_LIMIT));
+// The homepage "Latest articles" block, so the newest posts are linked from the homepage too.
+injectPostList("index.html", "home-blog-list", renderPostList(posts, HOME_LIST_LIMIT));
