@@ -177,6 +177,13 @@
         </span>
       </button>
     `;
+    // Spam trap: people never see this field; bots fill it and the API then ignores the enquiry.
+    // Keep it off-screen (not display:none / type="hidden"), with autocomplete="off" and tabindex="-1".
+    const hpWrap = document.createElement("div");
+    hpWrap.setAttribute("style", "position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden;");
+    hpWrap.setAttribute("aria-hidden", "true");
+    hpWrap.innerHTML = '<label>Website <input type="text" name="hp_website" tabindex="-1" autocomplete="off" value=""></label>';
+    form.appendChild(hpWrap);
     form.appendChild(submitWrap);
 
     container.innerHTML = "";
@@ -246,7 +253,7 @@
           Accept: "application/json",
           "X-Site-Api-Key": API_KEY,
         },
-        body: JSON.stringify({ data: payloadData }),
+        body: JSON.stringify({ data: payloadData, hp_website: (document.querySelector('input[name="hp_website"]') || {}).value || "" }),
       });
 
       const result = await res.json();
