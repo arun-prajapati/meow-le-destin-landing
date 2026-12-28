@@ -1654,14 +1654,7 @@
       async
       src="https://www.googletagmanager.com/gtag/js?id=G-3ZLEB4YMWM"
     ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-      gtag("config", "G-3ZLEB4YMWM");
-    </script>
+    <script src="/js/csp/ga.js?v=20261228c"></script>
     <meta property="og:title" content="Le Destin - Curated Matchmaking &amp; Singles Events SG" />
     <meta property="og:description" content="Le Destin is Singapore&#x27;s curated matchmaking experience: human-curated profiles, Match Credit and real-world singles events. Apply to join." />
     <meta property="og:type" content="website" />
@@ -2812,42 +2805,7 @@
     <script src="venues.js"></script>
     <script src="brand-contact.js" data-brand-slug="le-destin"></script>
     <script src="contact.js?v=20261226hp"></script>
-    <script>
-      document.querySelectorAll('a[href^="#"]').forEach((a) =>
-        a.addEventListener("click", (e) => {
-          const t = document.querySelector(a.getAttribute("href"));
-          if (t) {
-            e.preventDefault();
-            t.scrollIntoView({ behavior: "smooth" });
-          }
-        }),
-      );
-
-      const playHeroVideo = () => {
-        const video = document.getElementById("heroBgVideo");
-        if (!video) return;
-
-        video.muted = true;
-        const playPromise = video.play();
-        if (playPromise !== undefined) {
-          playPromise
-            .then(() => {
-              document.removeEventListener("touchstart", playHeroVideo);
-            })
-            .catch(() => {});
-        }
-      };
-
-      document.addEventListener("touchstart", playHeroVideo, { passive: true });
-      window.addEventListener("load", () => {
-        window.setTimeout(playHeroVideo, 200);
-      });
-
-      // Walkthrough JS (commented out — page loads home directly)
-      // (() => {
-      //   ... walkthrough logic ...
-      // })();
-    </script>
+    <script src="/js/csp/anchors.js?v=20261228c"></script>
     <script src="notice-board.js"></script>
   </body>
 </html>
