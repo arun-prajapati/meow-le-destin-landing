@@ -1,0 +1,7 @@
+
+        #latest-posts .blog-static-list { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 0.9rem; }
+        #latest-posts .blog-static-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.9rem; }
+        #latest-posts .blog-static-list a { color: inherit; font-size: 1.05rem; text-decoration: underline; text-underline-offset: 3px; }
+        #latest-posts .blog-static-list time { font-size: 0.85rem; opacity: 0.65; }
+        #latest-posts .latest-posts-all { display: inline-block; margin-top: 1.25rem; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+      

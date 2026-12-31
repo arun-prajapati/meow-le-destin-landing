@@ -37,7 +37,7 @@
       container.innerHTML = `
         <div class="ld-form-error-box">
           <p>Unable to load the form at this moment.</p>
-          <button type="button" class="btn" id="ldRetryBtn" style="margin-top:12px;">Try Again</button>
+          <button type="button" class="btn s-56f43562" id="ldRetryBtn">Try Again</button>
         </div>
       `;
       document.getElementById("ldRetryBtn")?.addEventListener("click", fetchFields);
@@ -164,7 +164,7 @@
     // Submit button
     const privacyNotice = document.createElement("p");
     privacyNotice.style.cssText = "font-size:0.85rem;line-height:1.5";
-    privacyNotice.innerHTML = 'By submitting this enquiry, you consent to our use of your details to respond to your request, as described in our <a href="/privacy-policy.html" style="text-decoration:underline">Privacy Policy</a>.';
+    privacyNotice.innerHTML = 'By submitting this enquiry, you consent to our use of your details to respond to your request, as described in our <a class="s-36ec7417" href="/privacy-policy.html">Privacy Policy</a>.';
     form.appendChild(privacyNotice);
 
     const submitWrap = document.createElement("div");
@@ -172,7 +172,7 @@
     submitWrap.innerHTML = `
       <button type="submit" class="btn ld-submit-btn" id="ldSubmitBtn">
         <span class="ld-btn-text">Send Enquiry</span>
-        <span class="ld-btn-loader" style="display:none;">
+        <span class="ld-btn-loader s-6b99de8b">
           <span class="ld-mini-spinner"></span> Submitting...
         </span>
       </button>
@@ -180,7 +180,7 @@
     // Spam trap: people never see this field; bots fill it and the API then ignores the enquiry.
     // Keep it off-screen (not display:none / type="hidden"), with autocomplete="off" and tabindex="-1".
     const hpWrap = document.createElement("div");
-    hpWrap.setAttribute("style", "position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden;");
+    hpWrap.style.cssText = "position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden;";
     hpWrap.setAttribute("aria-hidden", "true");
     hpWrap.innerHTML = '<label>Website <input type="text" name="hp_website" tabindex="-1" autocomplete="off" value=""></label>';
     form.appendChild(hpWrap);

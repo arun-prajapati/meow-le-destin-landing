@@ -352,7 +352,9 @@
       const style = document.createElement("style");
       style.id = "notice-board-styles";
       style.textContent = CSS;
-      document.head.appendChild(style);
+      const sheet = new CSSStyleSheet();
+      sheet.replaceSync(style.textContent);
+      document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
     }
     overlay = document.createElement("div");
     overlay.className = "notice-board-overlay";

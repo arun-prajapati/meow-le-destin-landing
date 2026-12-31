@@ -193,7 +193,7 @@ function render(template, blog) {
     `    <link rel="canonical" href="${esc(url)}" />\n` +
     (published ? `    <meta property="article:published_time" content="${published}" />\n` : "") +
     (modified ? `    <meta property="article:modified_time" content="${modified}" />\n` : "") +
-    `    <style>#blog-detail-skeleton{display:none}</style>\n` +
+    `    <link rel="stylesheet" href="/css/csp/post.css">\n` +
     `    <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>\n`;
   html = html.replace(/\s*<link\s+rel="canonical"[^>]*>/i, "");
   html = html.replace("</head>", () => `${head}  </head>`);

@@ -1,0 +1,271 @@
+
+      :root {
+        --ink: #1a1714;
+        --muted: #71695f;
+        --gold: #b88a3b;
+        --pale: #f7f2e9;
+        --cream: #fcfaf6;
+        --line: #e9dfcf;
+        --dark: #17130f;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--ink);
+        font: 15px/1.65 "DM Sans", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button {
+        font-family: inherit;
+        cursor: pointer;
+        border: none;
+        background: none;
+      }
+      .wrap {
+        width: min(1160px, calc(100% - 40px));
+        margin: auto;
+      }
+
+      /* HEADER */
+      header {
+        position: sticky;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 10;
+        background: rgba(252, 250, 246, 0.95);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-bar {
+        height: 78px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .st-logo {
+        height: 52px;
+        width: auto;
+      }
+      .links {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+      }
+      .links > a:not(.btn) {
+        font-size: 13.5px;
+        color: var(--muted);
+        transition: color 0.2s;
+      }
+      .links > a:not(.btn):hover {
+        color: var(--gold);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 22px;
+        border-radius: 999px;
+        font-size: 13.5px;
+        background: var(--gold);
+        color: #fff;
+        transition: all 0.25s;
+      }
+      .btn:hover {
+        background: #9d732c;
+      }
+
+      /* HERO */
+      .legal-hero {
+        padding: 48px 0 24px;
+        text-align: center;
+      }
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 16px;
+      }
+      .back-link:hover {
+        color: var(--gold);
+      }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--gold);
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+      .legal-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(34px, 4.5vw, 48px);
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .legal-meta {
+        font-size: 13.5px;
+        color: var(--muted);
+        margin-top: 6px;
+      }
+
+      /* SHELL & CARD */
+      .legal-shell {
+        flex: 1 0 auto;
+        max-width: 900px;
+        padding: 12px 20px 72px;
+        width: 100%;
+        margin: 0 auto;
+      }
+      .legal-card {
+        background: #ffffff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: clamp(24px, 4.5vw, 48px);
+        box-shadow: 0 10px 30px rgba(23, 19, 15, 0.03);
+      }
+
+      /* LOADING / SPINNER */
+      .legal-loading {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        min-height: 240px;
+        color: var(--muted);
+        font-size: 13.5px;
+      }
+      .spinner {
+        width: 36px;
+        height: 36px;
+        border: 3px solid var(--line);
+        border-top-color: var(--gold);
+        border-radius: 50%;
+        animation: spin 0.85s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .legal-error,
+      .legal-empty {
+        text-align: center;
+        padding: 40px 20px;
+        color: var(--muted);
+      }
+
+      /* CONTENT */
+      .legal-content {
+        color: #332d27;
+        line-height: 1.8;
+      }
+      .legal-content > * + * {
+        margin-top: 1rem;
+      }
+      .legal-content h1,
+      .legal-content h2,
+      .legal-content h3 {
+        font-family: "Playfair Display", serif;
+        color: var(--ink);
+        font-weight: 600;
+        margin-top: 2rem;
+        margin-bottom: 0.4rem;
+      }
+      .legal-content strong {
+        color: var(--ink);
+      }
+      .legal-content a {
+        color: var(--gold);
+        text-decoration: underline;
+      }
+      .legal-content a:hover {
+        color: #9d732c;
+      }
+      .legal-content hr {
+        border: none;
+        border-top: 1px solid var(--line);
+        margin: 1.5rem 0;
+      }
+      .legal-content ul,
+      .legal-content ol {
+        padding-left: 1.6rem;
+        margin: 0.6rem 0;
+      }
+      .legal-content li {
+        margin-top: 0.35rem;
+      }
+      .legal-content li > p {
+        display: inline;
+        margin: 0;
+      }
+
+      /* CARD FOOT */
+      .card-legal-foot {
+        margin-top: 40px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .card-legal-foot a:hover,
+      .card-legal-foot a.active {
+        color: var(--gold);
+      }
+
+      /* FOOTER */
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 36px 0;
+        background: var(--cream);
+        margin-top: auto;
+      }
+      .foot-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .foot-links {
+        display: flex;
+        gap: 20px;
+      }
+      .foot-links a:hover {
+        color: var(--gold);
+      }
+
+      @media (max-width: 768px) {
+        .links > a:not(.btn) {
+          display: none;
+        }
+        .foot-row {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
+    
